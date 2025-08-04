@@ -1,0 +1,7 @@
+# Ignore dataset and unnecessary files
+New Plant Diseases Dataset(Augmented)/
+__pycache__/
+*.pt
+*.csv
+*.xlsx
+*.bat

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+Plant Disease Detection
+{% endblock pagetitle %}
+{% block body %}
+<style>
+  /* General Body Style */
+  body {
+    overflow-x: hidden;
+    background-color: #f9f9f9; /* Light neutral background for clarity */
+    color: #2e2e2e; /* Neutral dark text for readability */
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Container for Image Cards */
+  .image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Space between cards */
+    padding: 20px;
+  }
+
+  /* Image Card Styles */
+  .image-card {
+    background-color: #ffffff; /* White card background */
+    width: 250px; /* Fixed width for all cards */
+    height: 300px; /* Fixed height for all cards */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #e0e0e0; /* Subtle border */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth animations */
+  }
+
+  /* Image Style */
+  .image-card img {
+    width: 200px; /* Consistent image size */
+    height: 200px; /* Consistent image size */
+    border-radius: 8px; /* Slightly rounded edges */
+    object-fit: cover; /* Ensures the image fits within the dimensions */
+  }
+
+  /* Text Below Images */
+  .image-card p {
+    margin: 10px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #4f4f4f; /* Neutral text color */
+    text-align: center;
+  }
+
+  /* Hover Effects for Cards */
+  .image-card:hover {
+    transform: scale(1.05); /* Slight zoom-in effect */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+    border-color: #a5d6a7; /* Highlight border color */
+  }
+
+  /* Button Styles */
+  .bttn-pill {
+    background-color: #0c705b; 
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .bttn-pill:hover {
+    background-color: #218838; /* Darker green on hover */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+</style>
+
+
+<div class="row mb-5 text-center text-white laptop">
+  <div class="col-lg-10 mx-auto">
+    <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: #175c4d"><b>🍁Plant Disease Detection and Classification using Artificial Intelligence🍁</b></h1>
+    <p class="lead" style="font-weight: 500;color: black;">This AI Engine Will Help To Detect Disease From Following Fruits And Veggies</p>
+  </div>
+</div>
+
+<center class="laptop">
+  <a href="/index">
+    <button class="bttn-pill bttn-lg btn-success"><b style="color: black;">AI Engine</b></button>
+  </a>
+</center>
+
+<div class="row p-5 laptop">
+  {% for fruit in [
+      {"name": "Apple", "image": "apple.jpg"},
+      {"name": "Blueberry", "image": "blueberry.jpg"},
+      {"name": "Cherry", "image": "cherry.jpg"},
+      {"name": "Corn", "image": "corn.jpg"},
+      {"name": "Grape", "image": "grape.jpg"},
+      {"name": "Orange", "image": "orange.jpg"},
+      {"name": "Peach", "image": "peach.jpg"},
+      {"name": "Pepper Bell", "image": "pepper_bell.jpg"},
+      {"name": "Potato", "image": "potato.jpg"},
+      {"name": "Raspberry", "image": "rasberry.jpg"},
+      {"name": "Soybean", "image": "soyabean.jpg"},
+      {"name": "Squash", "image": "squashjpg.jpg"},
+      {"name": "Strawberry", "image": "strawberry.jpg"},
+      {"name": "Tomato", "image": "tomato.jpg"}
+    ] %}
+  <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+    <div class="image-card">
+      <img src="{{ url_for('static', filename='images/' + fruit.image) }}" alt="{{ fruit.name }}">
+      <p>{{ fruit.name }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock body %}
